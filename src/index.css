@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Algerian", "Cinzel Decorative", Georgia, serif;
+  --font-serif: "Algerian", "Cinzel Decorative", Georgia, serif;
+  --font-sans: "Algerian", "Cinzel Decorative", Georgia, serif;
+
+  --color-kumkum-crimson: #7C151B;
+  --color-kumkum-deep: #560D12;
+  --color-sindoor: #B3261E;
+  --color-sandalwood: #FBF1DA;
+  --color-turmeric-silk: #F4DFB4;
+  --color-saffron-gold: #D48817;
+  --color-temple-gold: #E9B44C;
+  --color-tulsi-green: #245938;
+  --color-sepia-ink: #2A1610;
+  --color-sepia-muted: #5F3F34;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #6B1218;
+    color: #2A1610;
+    font-family: var(--font-serif);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-serif);
+    background-color: #6B1218;
+    background-image:
+      radial-gradient(ellipse 95% 55% at 50% 0%, rgba(233, 180, 76, 0.24) 0%, transparent 65%),
+      radial-gradient(circle at 12% 35%, rgba(212, 136, 23, 0.16) 0%, transparent 45%),
+      radial-gradient(circle at 88% 70%, rgba(179, 38, 30, 0.22) 0%, transparent 45%);
+    color: #2A1610;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(233, 180, 76, 0.32);
+    color: #2A1610;
+  }
+}
+
+@keyframes lampFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.94;
+  }
+  50% {
+    transform: scaleY(1.08) scaleX(0.95);
+    opacity: 1;
+  }
+}
+
+@keyframes gentlePendulum {
+  0%, 100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+.lamp-flame {
+  transform-origin: center bottom;
+  animation: lampFlicker 2.6s ease-in-out infinite;
+}
+
+.lotus-hang {
+  transform-origin: top center;
+  animation: gentlePendulum 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .lamp-flame,
+  .lotus-hang {
+    animation: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background-color: #FBF1DA;
+    background-image: none;
+  }
+}
